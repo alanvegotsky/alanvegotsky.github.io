@@ -173,6 +173,11 @@
   var credit = document.getElementById('cuteCredit');
   if (!img || !credit) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Shuffle so every visit opens on a different animal, in a different order.
+  for (var k = SLIDES.length - 1; k > 0; k--) {
+    var r = Math.floor(Math.random() * (k + 1));
+    var t = SLIDES[k]; SLIDES[k] = SLIDES[r]; SLIDES[r] = t;
+  }
   var i = 0;
   SLIDES.forEach(function (s) { var pre = new Image(); pre.src = s.src; });
   function show(n) {
@@ -181,6 +186,7 @@
     img.alt = s.alt;
     credit.innerHTML = 'Photo: <a class="link" href="' + s.url + '">' + s.artist + '</a>, ' + s.lic + ', via Wikimedia Commons';
   }
+  show(0);
   function next() {
     img.classList.add('fading');
     setTimeout(function () {
@@ -191,4 +197,74 @@
     }, 900);
   }
   if (!reduced) setInterval(function () { if (!document.hidden) next(); }, 6000);
+})();
+
+/* Rotating quotes */
+(function () {
+  var GROUPS = ['kenQuotes', 'wattsQuotes', 'taoQuotes'];
+  var INTERVAL_MS = 9000;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  GROUPS.forEach(function (id) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    var quotes = Array.prototype.slice.call(box.querySelectorAll('blockquote.quote'));
+    if (quotes.length < 2) return;
+
+    // Fresh order every visit.
+    for (var k = quotes.length - 1; k > 0; k--) {
+      var r = Math.floor(Math.random() * (k + 1));
+      var t = quotes[k]; quotes[k] = quotes[r]; quotes[r] = t;
+    }
+    quotes.forEach(function (q) {
+      box.appendChild(q);
+      q.classList.add('quote-fade');
+      q.hidden = true;
+    });
+    quotes[0].hidden = false;
+
+    var at = 0;
+    var timer = null;
+    var busy = false;
+    var onScreen = true;
+
+    function show(n) {
+      if (busy) return;
+      busy = true;
+      var cur = quotes[at];
+      var next = quotes[n];
+      cur.classList.add('is-out');
+      window.setTimeout(function () {
+        cur.hidden = true;
+        cur.classList.remove('is-out');
+        next.hidden = false;
+        next.classList.add('is-out');
+        void next.offsetWidth;
+        next.classList.remove('is-out');
+        at = n;
+        busy = false;
+      }, reduced ? 0 : 320);
+    }
+
+    function advance() { show((at + 1) % quotes.length); }
+
+    function stop() {
+      if (timer !== null) { window.clearInterval(timer); timer = null; }
+    }
+    function start() {
+      if (reduced) return;
+      stop();
+      timer = window.setInterval(function () {
+        if (!document.hidden && onScreen) advance();
+      }, INTERVAL_MS);
+    }
+
+    box.addEventListener('click', function () { advance(); start(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+      }, { threshold: 0 }).observe(box);
+    }
+    start();
+  });
 })();

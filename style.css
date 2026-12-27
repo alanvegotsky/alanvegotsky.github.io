@@ -236,6 +236,26 @@ body {
   max-width: 460px;
 }
 
+/* Rotating quotes */
+.rotate-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ds-ink-2);
+  margin: 0 0 12px;
+}
+.quote-rotator {
+  min-height: 92px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.quote-rotator .quote {
+  transition: opacity 0.32s ease;
+}
+.quote-rotator .quote.is-out { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .quote-rotator .quote { transition: none; }
+}
+
 /* Ken Vegotsky quotes */
 .quote {
   margin: 0 0 14px;
