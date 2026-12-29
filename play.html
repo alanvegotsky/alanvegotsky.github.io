@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Retro games &middot; A positive frame of mind</title>
 <meta name="description" content="A few small 8 and 16 bit games, free and open source, that play right here in the browser. No downloads, no sign-up.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main class="page">
@@ -185,20 +185,19 @@
 
   var s = document.createElement('script');
   s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
-  s.onerror = showFallback;
   document.body.appendChild(s);
 
   var waited = 0;
   var timer = window.setInterval(function () {
     waited += 1000;
-    if (document.querySelector('#game canvas')) {
+    if (document.querySelector('#game .ejs_game') || document.querySelector('#game canvas')) {
       window.clearInterval(timer);
       fallback.hidden = true;
       return;
     }
-    if (waited >= 25) {
+    if (waited >= 20000) {
       window.clearInterval(timer);
-      if (!document.querySelector('#game canvas')) showFallback();
+      if (!document.querySelector('#game .ejs_game') && !document.querySelector('#game canvas')) showFallback();
     }
   }, 1000);
 })();
