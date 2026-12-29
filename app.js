@@ -201,7 +201,7 @@
 
 /* Rotating quotes */
 (function () {
-  var GROUPS = ['kenQuotes', 'wattsQuotes', 'taoQuotes'];
+  var GROUPS = ['kenQuotes', 'wattsQuotes', 'taoQuotes', 'reflectQuestions'];
   var INTERVAL_MS = 9000;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -210,6 +210,7 @@
     if (!box) return;
     var quotes = Array.prototype.slice.call(box.querySelectorAll('blockquote.quote'));
     if (quotes.length < 2) return;
+    var interval = parseInt(box.getAttribute('data-interval'), 10) || INTERVAL_MS;
 
     // Fresh order every visit.
     for (var k = quotes.length - 1; k > 0; k--) {
@@ -256,7 +257,7 @@
       stop();
       timer = window.setInterval(function () {
         if (!document.hidden && onScreen) advance();
-      }, INTERVAL_MS);
+      }, interval);
     }
 
     box.addEventListener('click', function () { advance(); start(); });
