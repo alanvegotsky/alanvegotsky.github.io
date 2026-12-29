@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retro games &middot; A positive frame of mind</title>
+<meta name="description" content="A few small 8 and 16 bit games, free and open source, that play right here in the browser. No downloads, no sign-up.">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <h1 class="head-title">Retro games</h1>
+    <p class="head-intro">A few small games from the 8 and 16 bit days. Free, open source, and they play right here. No downloads, no sign-up, nothing to install.</p>
+    <p class="dedication"><a class="link" href="/">&larr; Back to the affirmations</a></p>
+  </header>
+
+  <div id="picker">
+    <div class="game-grid">
+
+      <a class="game-card" href="play.html?g=nova">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#dff0ea,#c3ded3)"><span aria-hidden="true">&#128063;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Nintendo NES</p>
+          <h2 class="game-card-title">Nova the Squirrel</h2>
+          <p class="game-card-blurb">A green squirrel finds a book that copies her enemies' powers. Bright, generous platforming.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="play.html?g=thwaite">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#fbe9d0,#f2d3a3)"><span aria-hidden="true">&#127878;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Nintendo NES</p>
+          <h2 class="game-card-title">Thwaite</h2>
+          <p class="game-card-blurb">Missiles are falling on a small town. Shoot them down with the fireworks you were saving for the holiday.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="play.html?g=tobu">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#dfeaf6,#c4d9ec)"><span aria-hidden="true">&#128008;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Game Boy</p>
+          <h2 class="game-card-title">Tobu Tobu Girl</h2>
+          <p class="game-card-blurb">Your cat is floating up into the sky. Jump, dash and flap to catch it before the clock runs out.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="play.html?g=ucity">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#e5eddd,#cddfc1)"><span aria-hidden="true">&#127961;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Game Boy Color</p>
+          <h2 class="game-card-title">&micro;City</h2>
+          <p class="game-card-blurb">Build a little city block by block and keep the lights on. Quiet, clever, hard to put down.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="play.html?g=driar">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#efe7f5,#dbcfe8)"><span aria-hidden="true">&#11088;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Nintendo NES</p>
+          <h2 class="game-card-title">Driar</h2>
+          <p class="game-card-blurb">Collect every star in the room, all 38 of them, one small puzzle at a time.</p>
+        </div>
+      </a>
+
+      <a class="game-card" href="play.html?g=tank">
+        <div class="game-card-art" style="background:linear-gradient(135deg,#f8e3de,#efc7bd)"><span aria-hidden="true">&#128165;</span></div>
+        <div class="game-card-body">
+          <p class="game-card-sys">Sega Genesis</p>
+          <h2 class="game-card-title">Tank Battle</h2>
+          <p class="game-card-blurb">Two tanks in a maze, shells bouncing off the walls. One or two players on the same keyboard.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <p class="play-note">
+      On a keyboard: arrow keys to move, Z and X for the two buttons, Enter to start.
+      On a phone: the buttons appear under the screen. Sound starts once you press Play.
+    </p>
+  </div>
+
+  <div id="player" hidden>
+    <p class="player-bar">
+      <a class="link" href="play.html">&larr; All the games</a>
+      <span class="player-sys" id="playerSys">NES</span>
+    </p>
+    <h2 class="player-title" id="playerTitle">Game</h2>
+    <p class="player-blurb" id="playerBlurb"></p>
+    <div class="play-stage" id="stage"><div id="game"></div></div>
+    <p class="player-how" id="playerHow"></p>
+    <p class="player-fallback" id="playerFallback" hidden>
+      The game did not load just now. Give the page a reload, and if it still sulks, try a newer browser.
+      <a class="link" href="play.html">Back to all the games</a>
+    </p>
+  </div>
+
+  <section class="group">
+    <h2 class="group-label">Where these come from</h2>
+    <p class="para">
+      These are homebrew and open source games, free to share, not copies of anything that was sold in a shop.
+      The emulator running them is <a class="link" href="https://emulatorjs.org/">EmulatorJS</a>.
+    </p>
+    <ul class="credit-list">
+      <li><strong>Nova the Squirrel</strong> by NovaSquirrel, GPL v3. <a class="link" href="https://github.com/NovaSquirrel/NovaTheSquirrel">Source</a></li>
+      <li><strong>Thwaite</strong> by Damian Yerrick, GPL v3. <a class="link" href="https://github.com/pinobatch/thwaite-nes">Source</a></li>
+      <li><strong>Driar</strong> by Adolfsson and Eriksson, CC BY-NC 3.0.</li>
+      <li><strong>Tobu Tobu Girl</strong> by Tangram Games, MIT and CC BY 4.0. <a class="link" href="https://github.com/SimonLarsen/tobutobugirl">Source</a></li>
+      <li><strong>&micro;City</strong> by AntonioND, open source. <a class="link" href="https://github.com/AntonioND/ucity">Source</a></li>
+      <li><strong>Tank Battle</strong> by monteslu, MIT. <a class="link" href="https://github.com/monteslu/free-retro-games">Source</a></li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p class="closing-note">Made for the minutes that need a lift. Come back whenever.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var GAMES = {
+    nova: {
+      title: 'Nova the Squirrel', sys: 'Nintendo NES', core: 'nes', rom: 'roms/nova.nes', id: 101, ratio: '4 / 3',
+      blurb: 'A green squirrel finds a book that copies her enemies\' powers. Bright, generous platforming.',
+      how: 'Arrow keys walk, Z jumps, X uses the book, Enter pauses.'
+    },
+    thwaite: {
+      title: 'Thwaite', sys: 'Nintendo NES', core: 'nes', rom: 'roms/thwaite.nes', id: 102, ratio: '4 / 3',
+      blurb: 'Missiles are falling on a small town. Shoot them down with the fireworks you were saving for the holiday.',
+      how: 'Arrow keys move the aiming cursor, X fires the left silo, Z fires the right. Enter to start.'
+    },
+    tobu: {
+      title: 'Tobu Tobu Girl', sys: 'Game Boy', core: 'gb', rom: 'roms/tobu.gb', id: 103, ratio: '10 / 9',
+      blurb: 'Your cat is floating up into the sky. Jump, dash and flap to catch it before the clock runs out.',
+      how: 'Arrow keys move, Z jumps, X dashes. Enter to start.'
+    },
+    ucity: {
+      title: '\u00b5City', sys: 'Game Boy Color', core: 'gb', rom: 'roms/ucity.gbc', id: 104, ratio: '10 / 9',
+      blurb: 'Build a little city block by block and keep the lights on. Quiet, clever, hard to put down.',
+      how: 'Arrow keys move the cursor, Z places, X cancels, Enter opens the menu.'
+    },
+    driar: {
+      title: 'Driar', sys: 'Nintendo NES', core: 'nes', rom: 'roms/driar.nes', id: 105, ratio: '4 / 3',
+      blurb: 'Collect every star in the room, all 38 of them, one small puzzle at a time.',
+      how: 'Arrow keys walk, Z jumps, X does the rest. Enter to start.'
+    },
+    tank: {
+      title: 'Tank Battle', sys: 'Sega Genesis', core: 'segaMD', rom: 'roms/tank.bin', id: 106, ratio: '10 / 7',
+      blurb: 'Two tanks in a maze, shells bouncing off the walls. One or two players on the same keyboard.',
+      how: 'Arrow keys drive, Z and X fire.'
+    }
+  };
+
+  var slug = new URLSearchParams(window.location.search).get('g');
+  var game = slug && GAMES[slug];
+  if (!game) return;
+
+  document.getElementById('picker').hidden = true;
+  document.getElementById('player').hidden = false;
+  document.getElementById('playerTitle').textContent = game.title;
+  document.getElementById('playerSys').textContent = game.sys;
+  document.getElementById('playerBlurb').textContent = game.blurb;
+  document.getElementById('playerHow').textContent = game.how;
+  document.getElementById('stage').style.aspectRatio = game.ratio;
+  document.title = game.title + ' \u00b7 A positive frame of mind';
+
+  var fallback = document.getElementById('playerFallback');
+  function showFallback() { fallback.hidden = false; }
+
+  window.EJS_player = '#game';
+  window.EJS_core = game.core;
+  window.EJS_gameUrl = game.rom;
+  window.EJS_gameName = game.title;
+  window.EJS_gameID = game.id;
+  window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_startButtonName = 'Play';
+  window.EJS_color = '#73a89a';
+  window.EJS_backgroundColor = '#f3ece4';
+  window.EJS_volume = 0.35;
+  window.EJS_noAutoFocus = true;
+  window.EJS_Buttons = {
+    netplay: false, cheat: false, cacheManager: false, screenRecord: false,
+    exitEmulation: false, saveSavFiles: false, loadSavFiles: false
+  };
+
+  var s = document.createElement('script');
+  s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+  s.onerror = showFallback;
+  document.body.appendChild(s);
+
+  var waited = 0;
+  var timer = window.setInterval(function () {
+    waited += 1000;
+    if (document.querySelector('#game canvas')) {
+      window.clearInterval(timer);
+      fallback.hidden = true;
+      return;
+    }
+    if (waited >= 25) {
+      window.clearInterval(timer);
+      if (!document.querySelector('#game canvas')) showFallback();
+    }
+  }, 1000);
+})();
+</script>
+</body>
+</html>
