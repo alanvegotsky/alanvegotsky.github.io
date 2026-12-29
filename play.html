@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Retro games &middot; A positive frame of mind</title>
 <meta name="description" content="A few small 8 and 16 bit games, free and open source, that play right here in the browser. No downloads, no sign-up.">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <main class="page">
@@ -120,32 +120,32 @@
 (function () {
   var GAMES = {
     nova: {
-      title: 'Nova the Squirrel', sys: 'Nintendo NES', core: 'nes', rom: 'roms/nova.nes', id: 101, ratio: '4 / 3',
+      title: 'Nova the Squirrel', sys: 'Nintendo NES', core: 'nes', rom: 'roms/nova.nes', id: 101, ratio: '4 / 3', ar: 256/240,
       blurb: 'A green squirrel finds a book that copies her enemies\' powers. Bright, generous platforming.',
       how: 'Arrow keys walk, Z jumps, X uses the book, Enter pauses.'
     },
     thwaite: {
-      title: 'Thwaite', sys: 'Nintendo NES', core: 'nes', rom: 'roms/thwaite.nes', id: 102, ratio: '4 / 3',
+      title: 'Thwaite', sys: 'Nintendo NES', core: 'nes', rom: 'roms/thwaite.nes', id: 102, ratio: '4 / 3', ar: 256/240,
       blurb: 'Missiles are falling on a small town. Shoot them down with the fireworks you were saving for the holiday.',
       how: 'Arrow keys move the aiming cursor, X fires the left silo, Z fires the right. Enter to start.'
     },
     tobu: {
-      title: 'Tobu Tobu Girl', sys: 'Game Boy', core: 'gb', rom: 'roms/tobu.gb', id: 103, ratio: '10 / 9',
+      title: 'Tobu Tobu Girl', sys: 'Game Boy', core: 'gb', rom: 'roms/tobu.gb', id: 103, ratio: '10 / 9', ar: 160/144,
       blurb: 'Your cat is floating up into the sky. Jump, dash and flap to catch it before the clock runs out.',
       how: 'Arrow keys move, Z jumps, X dashes. Enter to start.'
     },
     ucity: {
-      title: '\u00b5City', sys: 'Game Boy Color', core: 'gb', rom: 'roms/ucity.gbc', id: 104, ratio: '10 / 9',
+      title: '\u00b5City', sys: 'Game Boy Color', core: 'gb', rom: 'roms/ucity.gbc', id: 104, ratio: '10 / 9', ar: 160/144,
       blurb: 'Build a little city block by block and keep the lights on. Quiet, clever, hard to put down.',
       how: 'Arrow keys move the cursor, Z places, X cancels, Enter opens the menu.'
     },
     driar: {
-      title: 'Driar', sys: 'Nintendo NES', core: 'nes', rom: 'roms/driar.nes', id: 105, ratio: '4 / 3',
+      title: 'Driar', sys: 'Nintendo NES', core: 'nes', rom: 'roms/driar.nes', id: 105, ratio: '4 / 3', ar: 256/240,
       blurb: 'Collect every star in the room, all 38 of them, one small puzzle at a time.',
       how: 'Arrow keys walk, Z jumps, X does the rest. Enter to start.'
     },
     tank: {
-      title: 'Tank Battle', sys: 'Sega Genesis', core: 'segaMD', rom: 'roms/tank.bin', id: 106, ratio: '10 / 7',
+      title: 'Tank Battle', sys: 'Sega Genesis', core: 'segaMD', rom: 'roms/tank.bin', id: 106, ratio: '10 / 7', ar: 320/224,
       blurb: 'Two tanks in a maze, shells bouncing off the walls. One or two players on the same keyboard.',
       how: 'Arrow keys drive, Z and X fire.'
     }
@@ -161,7 +161,10 @@
   document.getElementById('playerSys').textContent = game.sys;
   document.getElementById('playerBlurb').textContent = game.blurb;
   document.getElementById('playerHow').textContent = game.how;
-  document.getElementById('stage').style.aspectRatio = game.ratio;
+  var stage = document.getElementById('stage');
+  stage.style.aspectRatio = String(game.ar);
+  stage.style.maxWidth = 'calc(72svh * ' + game.ar + ')';
+  stage.style.margin = '0 auto';
   document.title = game.title + ' \u00b7 A positive frame of mind';
 
   var fallback = document.getElementById('playerFallback');
